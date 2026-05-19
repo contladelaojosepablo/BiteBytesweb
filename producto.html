@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bite-Bytes | El Producto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo"><img src="WhatsApp Image 2026-05-06 at 8.55.09 PM.jpeg" alt="Logo"></a>
+        <div class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="producto.html" style="color: var(--vibrant); font-weight: bold;">El Producto</a>
+            <a href="conocenos.html">Conócenos</a>
+            <a href="contacto.html" class="btn-nav-contact">Contacto</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Nuestra <span class="highlight">Solución</span></h1>
+        <p style="color: var(--beige); font-size: 1.2rem;">Ingeniería gastronómica al servicio del planeta.</p>
+    </div>
+
+    <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+        <div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">El problema es permanente. <br><span style="color: var(--coffee);">Nuestra solución es nutritiva.</span></h2>
+            <p style="color: var(--beige); font-size: 1.1rem; line-height: 1.8;">Los cubiertos de plástico tardan siglos en degradarse. En Bite-Bytes, creamos utensilios a base de harinas y azúcares que no solo cumplen su función estructural, sino que se convierten en el snack perfecto para terminar tu comida.</p>
+        </div>
+        
+        <div class="carousel-container">
+            <button class="carousel-btn prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+            <img src="imagen1.png" class="slide active" alt="Producto 1">
+            <img src="imagen2.png" class="slide" alt="Producto 2">
+            <img src="imagen3.png" class="slide" alt="Producto 3">
+            <img src="imagenfinal.png" class="slide" alt="Final">
+            <button class="carousel-btn next-btn" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <section>
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">Ingeniería en cada pieza</h2>
+        <div class="specs-container">
+            <div class="spec-card">
+                <h3>Resistencia Térmica</h3>
+                <p>Fórmula avanzada que permite soportar líquidos calientes sin perder firmeza.</p>
+            </div>
+            <div class="spec-card">
+                <h3>Biodegradable</h3>
+                <p>Biodegradable en aproximadamente 2 a 3 meses dependiendo el ambiente si decides no comerlo.</p>
+            </div>
+            <div class="spec-card">
+                <h3>Sabor Neutro</h3>
+                <p>Sabor neutro, perfecto para acompañar cualquier platillo dulce o salado sin alterar su sabor.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            if (index >= slides.length) currentSlideIndex = 0;
+            if (index < 0) currentSlideIndex = slides.length - 1;
+            slides[currentSlideIndex].classList.add('active');
+        }
+        function moveSlide(step) { currentSlideIndex += step; showSlide(currentSlideIndex); }
+        setInterval(() => { moveSlide(1); }, 4000);
+    </script>
+</body>
+</html>
